@@ -1,0 +1,16 @@
+#!name=GitHub Raw Token
+#!desc=自动为 raw.githubusercontent.com 的请求注入 GitHub Personal Access Token，解决私有仓库订阅/访问 403 的问题。
+#!openUrl=
+#!author=Roddy-D[https://github.com/Roddy-D]
+#!tag=工具
+#!icon=https://github.githubassets.com/favicons/favicon.png
+#!date=2026-02-13
+
+[Argument]
+GH_TOKEN = input,"ghp_your_token_here",tag=GitHub Token,desc=填入你的 GitHub Personal Access Token (ghp_xxx)
+
+[Script]
+http-request https?:\/\/raw\.githubusercontent\.com\/.* script-path=https://raw.githubusercontent.com/dhd2333/Loon_plugins/refs/heads/main/github.js, requires-body=false, timeout=10, tag=GitHub Raw Token Inject, argument=[{GH_TOKEN}]
+
+[MitM]
+hostname = raw.githubusercontent.com
